@@ -421,6 +421,7 @@ html[data-theme="dark"] .toast{background:#e2e8f0;color:#0f172a}
         <div style="overflow:auto"><table><thead><tr><th data-i18n="th_dept">部門</th><th data-i18n="ana_th_active">在職人數</th><th data-i18n="ana_th_left">已離職</th><th data-i18n="ana_th_total">總人數</th><th data-i18n="ana_th_rate">流失率</th></tr></thead><tbody id="anaTurnoverTable"></tbody></table></div>
         <p class="note" data-i18n="ana_turnover_note">流失率 = 已離職人數 ÷ 全部員工（在職＋已離職）。</p>
       </div>
+    </section>
     <!-- Benefits & allowances -->
     <section class="page" id="page-benefits">
       <div class="topbar"><div><h2 data-i18n="nav_benefits">福利與津貼</h2><div class="sub" data-i18n="ben_sub">交通、膳食、醫療等津貼計劃，計入薪酬總成本</div></div><button class="btn" onclick="openBenPlanModal()">＋ <span data-i18n="add_plan">新增津貼計劃</span></button></div>
@@ -637,7 +638,7 @@ function daysUnit(n){return LANG==='zh'?'日':(n===1?' day':' days')}
 function fmtDays(n){return n+daysUnit(n)}
 
 /* ============ IndexedDB storage ============ */
-const APP_VERSION='v2.3.0';
+const APP_VERSION='v2.3.1';
 const IDB_NAME='hrms-db', IDB_STORE='kv';
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(IDB_STORE))r.result.createObjectStore(IDB_STORE)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbGet(key){const db=await idbOpen();return new Promise((res,rej)=>{const q=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(key);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
