@@ -11,7 +11,7 @@ html[data-theme="dark"]{--bg:#0b1220;--card:#16213a;--text:#e2e8f0;--muted:#94a3
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);transition:background .2s,color .2s}
 a{color:var(--blue);text-decoration:none}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:232px;background:#0f2447;color:#dbeafe;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20}
+.sidebar{width:232px;background:#0f2447;color:#dbeafe;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20;overflow-y:auto}
 .logo{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .logo h1{font-size:20px;color:#fff;letter-spacing:.5px}
 .logo p{font-size:12px;opacity:.75;margin-top:4px;line-height:1.5}
@@ -763,7 +763,7 @@ function daysUnit(n){return LANG==='zh'?'日':(n===1?' day':' days')}
 function fmtDays(n){return n+daysUnit(n)}
 
 /* ============ IndexedDB storage ============ */
-const APP_VERSION='v2.6.0';
+const APP_VERSION='v2.6.1';
 const IDB_NAME='hrms-db', IDB_STORE='kv';
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(IDB_STORE))r.result.createObjectStore(IDB_STORE)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbGet(key){const db=await idbOpen();return new Promise((res,rej)=>{const q=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(key);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
