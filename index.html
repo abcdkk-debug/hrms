@@ -915,7 +915,7 @@ function daysUnit(n){return LANG==='zh'?'日':(n===1?' day':' days')}
 function fmtDays(n){return n+daysUnit(n)}
 
 /* ============ IndexedDB storage ============ */
-const APP_VERSION='v3.0.0';
+const APP_VERSION='v3.0.1';
 const IDB_NAME='hrms-db', IDB_STORE='kv';
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(IDB_STORE))r.result.createObjectStore(IDB_STORE)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbGet(key){const db=await idbOpen();return new Promise((res,rej)=>{const q=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(key);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
@@ -2500,6 +2500,7 @@ function delPrm(id,btn){
 /* ============ Company assets ============ */
 function astTodayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function astTotalValue(){return DB.assets.reduce((s,a)=>s+(Number(a.price)||0),0)}
+function astCountUnit(n){return LANG==='zh'?'件':(n===1?'item':'items')}
 function astRepairCount(){return DB.assets.filter(a=>a.status==='維修中').length}
 function renderAssets(){
   const inUse=DB.assets.filter(a=>a.status==='在用').length;
@@ -2514,7 +2515,7 @@ function renderAssets(){
   ].map(c=>`<div class="card"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="d">${c[2]}</div></div>`).join('');
   const catRows=AST_CATS.map(c=>{const l=DB.assets.filter(a=>a.category===c);return{c,n:l.length,v:l.reduce((s,a)=>s+(Number(a.price)||0),0)}});
   const maxN=Math.max(1,...catRows.map(r=>r.n));
-  $('astCatBars').innerHTML=catRows.map(r=>anaBar(act(r.c),r.n,maxN,' '+t('ast_th_count')+' · HK$ '+fmt(r.v))).join('');
+  $('astCatBars').innerHTML=catRows.map(r=>anaBar(act(r.c),r.n,maxN,' '+astCountUnit(r.n)+' · HK$ '+fmt(r.v))).join('');
   const cf=$('astCatFilter'),cv=cf.value;
   cf.innerHTML=`<option value="">${t('ast_all_cats')}</option>`+AST_CATS.map(c=>`<option value="${c}">${esc(act(c))}</option>`).join('');
   cf.value=[...cf.options].some(o=>o.value===cv)?cv:'';
